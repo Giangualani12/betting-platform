@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { stripe } from '@/lib/stripe'
+import { getStripe } from '@/lib/stripe'
 import { createRawAdminClient } from '@/lib/supabase/admin'
 import type Stripe from 'stripe'
 
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
   let event: Stripe.Event
   try {
-    event = stripe.webhooks.constructEvent(
+    event = getStripe().webhooks.constructEvent(
       body,
       signature,
       process.env.STRIPE_WEBHOOK_SECRET!,
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
         const userId = session.metadata?.supabase_user_id
         if (!userId || !session.subscription || !session.customer) break
 
-        const sub = await stripe.subscriptions.retrieve(session.subscription as string)
+        const sub = await getStripe().subscriptions.retrieve(session.subscription as string)
         await upsertSubscription(userId, session.customer as string, sub)
         break
       }
