@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily",
+      "schedule": "0 6 * * *"
+    }
+  ],
+  "functions": {
+    "app/api/cron/daily/route.ts": {
+      "maxDuration": 300
+    },
+    "app/api/ingest/odds/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
